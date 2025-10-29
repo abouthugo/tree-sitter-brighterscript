@@ -55,3 +55,18 @@ sub bruhFunction()
     end for
 end sub
 
+namespace Rocks
+  function Hi()
+    return "Hi"
+  end function
+
+  sub sayHi()
+    print Hi()
+  end sub
+
+  namespace Solid
+    sub bruh()
+      print "bruh"
+    end sub
+  end namespace
+end namespace

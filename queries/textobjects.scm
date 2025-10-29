@@ -4,6 +4,8 @@
 ; Sub definition
 (sub_statement) @function.outer
 
+(namespace_statement) @namespace.outer
+
 ; If statement
 (if_statement) @if.outer
 (conditional_compl) @if.outer

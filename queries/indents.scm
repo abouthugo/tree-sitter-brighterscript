@@ -2,6 +2,7 @@
 [
   (sub_statement)
   (function_statement)
+  (namespace_statement)
   (annonymous_sub)
   (annonymous_function)
   (conditional_compl)
@@ -17,6 +18,7 @@
 [
   (end_sub)
   (end_function)
+  (end_namespace)
   (end_if)
   (end_for)
   (end_while)

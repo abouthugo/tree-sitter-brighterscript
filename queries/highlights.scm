@@ -9,11 +9,17 @@
 (sub_statement
   name: (identifier) @function)
 
+; Namespace declaration
+(namespace_statement
+  name: (identifier) @variable.builtin)
+
 [
   (sub_start)
   (function_start)
+  (namespace_start)
   (end_sub)
   (end_function)
+  (end_namespace)
 ] @keyword.function
 
 ; Parameters

@@ -1,0 +1,15 @@
+==================
+basic namespace statement
+==================
+
+namespace Rocks
+end namespace
+
+---
+
+(source_file
+  (namespace_statement
+  (namespace_start)
+    (identifier)
+    (end_statement
+      (end_namespace))))

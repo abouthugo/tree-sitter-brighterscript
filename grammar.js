@@ -45,6 +45,14 @@ module.exports = grammar({
       field('path', $.string)
     ),
 
+    namespace_start: () => /namespace/i,
+
+    namespace_statement: $ => seq(
+      seq($.namespace_start, /\s*/, field("name", $.identifier)),
+      optional(field('body', $.namespace_block)),
+      $.end_statement
+    ),
+
     function_start: () => /function/i,
 
     function_statement: $ => seq(
@@ -82,9 +90,16 @@ module.exports = grammar({
       $.end_statement
     ),
 
+    _namespace_statement: $ => prec.right(1, choice(
+      $.sub_statement,
+      $.function_statement,
+      $.namespace_statement
+    )),
+
     _statement: $ => prec.right(1, choice(
       $.sub_statement,
       $.function_statement,
+      $.namespace_statement,
       $.library_statement,
       $.constant,
       $.if_statement,
@@ -289,6 +304,10 @@ module.exports = grammar({
     prefix_decrement_expression: $ => prec.right(PREC.PREFIX_DECREMENT, seq('--', field('argument', $._expression))),
     postfix_increment_expression: $ => prec.left(PREC.POSTFIX_INCREMENT, seq(field('argument', $._expression), '++')),
     postfix_decrement_expression: $ => prec.left(PREC.POSTFIX_DECREMENT, seq(field('argument', $._expression), '--')),
+
+    namespace_block: $ => repeat1(
+      $._namespace_statement
+    ),
 
     block: $ => repeat1(
       $._statement
@@ -496,6 +515,7 @@ module.exports = grammar({
     mod: $ => /mod/i,
     as: $ => /as/i,
 
+    end_namespace: $ => /end\s+namespace/i,
     end_sub: $ => /end\s+sub/i,
     end_function: $ => /end\s+function/i,
     end_if: $ => /end\s+if/i,
@@ -505,6 +525,7 @@ module.exports = grammar({
     conditional_compl_end_if: $ => /#end\s+if/i,
 
     end_statement: $ => choice(
+      $.end_namespace,
       $.end_sub,
       $.end_function,
       $.end_if,

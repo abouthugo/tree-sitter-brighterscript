@@ -57,6 +57,57 @@
         }
       ]
     },
+    "namespace_start": {
+      "type": "PATTERN",
+      "value": "namespace",
+      "flags": "i"
+    },
+    "namespace_statement": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "namespace_start"
+            },
+            {
+              "type": "PATTERN",
+              "value": "\\s*"
+            },
+            {
+              "type": "FIELD",
+              "name": "name",
+              "content": {
+                "type": "SYMBOL",
+                "name": "identifier"
+              }
+            }
+          ]
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "body",
+              "content": {
+                "type": "SYMBOL",
+                "name": "namespace_block"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "SYMBOL",
+          "name": "end_statement"
+        }
+      ]
+    },
     "function_start": {
       "type": "PATTERN",
       "value": "function",
@@ -245,6 +296,27 @@
         }
       ]
     },
+    "_namespace_statement": {
+      "type": "PREC_RIGHT",
+      "value": 1,
+      "content": {
+        "type": "CHOICE",
+        "members": [
+          {
+            "type": "SYMBOL",
+            "name": "sub_statement"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "function_statement"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "namespace_statement"
+          }
+        ]
+      }
+    },
     "_statement": {
       "type": "PREC_RIGHT",
       "value": 1,
@@ -258,6 +330,10 @@
           {
             "type": "SYMBOL",
             "name": "function_statement"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "namespace_statement"
           },
           {
             "type": "SYMBOL",
@@ -1432,6 +1508,13 @@
             "value": "--"
           }
         ]
+      }
+    },
+    "namespace_block": {
+      "type": "REPEAT1",
+      "content": {
+        "type": "SYMBOL",
+        "name": "_namespace_statement"
       }
     },
     "block": {
@@ -2712,6 +2795,11 @@
       "value": "as",
       "flags": "i"
     },
+    "end_namespace": {
+      "type": "PATTERN",
+      "value": "end\\s+namespace",
+      "flags": "i"
+    },
     "end_sub": {
       "type": "PATTERN",
       "value": "end\\s+sub",
@@ -2750,6 +2838,10 @@
     "end_statement": {
       "type": "CHOICE",
       "members": [
+        {
+          "type": "SYMBOL",
+          "name": "end_namespace"
+        },
         {
           "type": "SYMBOL",
           "name": "end_sub"

@@ -500,6 +500,10 @@
           "named": true
         },
         {
+          "type": "namespace_statement",
+          "named": true
+        },
+        {
           "type": "print_statement",
           "named": true
         },
@@ -786,6 +790,10 @@
           "named": true
         },
         {
+          "type": "namespace_statement",
+          "named": true
+        },
+        {
           "type": "prefix_exp",
           "named": true
         },
@@ -882,6 +890,10 @@
         },
         {
           "type": "library_statement",
+          "named": true
+        },
+        {
+          "type": "namespace_statement",
           "named": true
         },
         {
@@ -989,6 +1001,10 @@
         },
         {
           "type": "literal",
+          "named": true
+        },
+        {
+          "type": "namespace_statement",
           "named": true
         },
         {
@@ -1109,6 +1125,10 @@
           },
           {
             "type": "library_statement",
+            "named": true
+          },
+          {
+            "type": "namespace_statement",
             "named": true
           },
           {
@@ -1240,6 +1260,10 @@
             "named": true
           },
           {
+            "type": "namespace_statement",
+            "named": true
+          },
+          {
             "type": "print_statement",
             "named": true
           },
@@ -1303,6 +1327,10 @@
         },
         {
           "type": "end_if",
+          "named": true
+        },
+        {
+          "type": "end_namespace",
           "named": true
         },
         {
@@ -1662,6 +1690,10 @@
         },
         {
           "type": "library_statement",
+          "named": true
+        },
+        {
+          "type": "namespace_statement",
           "named": true
         },
         {
@@ -2048,6 +2080,69 @@
           }
         ]
       }
+    }
+  },
+  {
+    "type": "namespace_block",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "function_statement",
+          "named": true
+        },
+        {
+          "type": "namespace_statement",
+          "named": true
+        },
+        {
+          "type": "sub_statement",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "namespace_statement",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "namespace_block",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "end_statement",
+          "named": true
+        },
+        {
+          "type": "namespace_start",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -2659,6 +2754,10 @@
           "named": true
         },
         {
+          "type": "namespace_statement",
+          "named": true
+        },
+        {
           "type": "print_statement",
           "named": true
         },
@@ -3146,6 +3245,10 @@
     "named": true
   },
   {
+    "type": "end_namespace",
+    "named": true
+  },
+  {
     "type": "end_sub",
     "named": true
   },
@@ -3199,6 +3302,10 @@
   },
   {
     "type": "mod",
+    "named": true
+  },
+  {
+    "type": "namespace_start",
     "named": true
   },
   {
